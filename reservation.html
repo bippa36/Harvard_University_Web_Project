@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation &ndash; Food Haven</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <!--  stylesheet for layout, colors, spacing -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Simple branded header at the top of every page -->
+  <header>Food Haven &middot; Swiss Restaurant</header>
+
+
+  <!-- Primary navigation for moving around the site -->
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="menu.html">Menu</a> |
+    <a href="gallery.html">Gallery</a> |
+    <a href="about.html">About</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="reservation.html">Reservation</a>
+  </nav>
+
+  <main>
+    <h2>Reserve a Table</h2>
+    <p>
+      Please share your details, and we will confirm your reservation by email.
+    </p>
+
+    <form id="reservation-form">
+      <label for="r-name">Name</label>
+      <input id="r-name" type="text" required>
+
+      <label for="r-email">Email</label>
+      <input id="r-email" type="email" required>
+
+      <label for="r-date">Date</label>
+      <input id="r-date" type="date" required>
+
+      <label for="r-time">Time</label>
+      <input id="r-time" type="time" required>
+
+      <label for="r-guests">Number of Guests</label>
+      <input id="r-guests" type="number" min="1" max="12" value="2" required>
+
+      <label for="r-notes">Special Requests (optional)</label>
+      <textarea id="r-notes"></textarea>
+
+      <div class="actions">
+        <input type="submit" value="Submit Reservation">
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Handle the reservation form when the user submits it
+    document.getElementById('reservation-form').onsubmit = function (event) {
+
+      // Stop the page from refreshing (default form behavior)
+      event.preventDefault();
+
+      // Let the browser check the required fields for us
+      if (this.checkValidity()) {
+
+        // Quick confirmation for the user
+        alert('Thank you! Your reservation request has been received.');
+
+        // Clear all fields after successful submission
+        this.reset();
+      }
+    };
+  </script>
+
+  <!-- Footer with basic site info -->
+  <footer>
+    &copy; 2025 Food Haven &middot; Swiss Restaurant
+  </footer>
+</body>
+
+</html>
